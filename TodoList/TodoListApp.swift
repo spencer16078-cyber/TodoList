@@ -8,6 +8,15 @@
 import SwiftUI
 import SwiftData
 
+/*
+MVVM Architecture
+ 
+ Model - data point
+ View - UI
+ ViewModel - manages Models for View
+ 
+ */
+
 @main
 struct TodoListApp: App {
     var sharedModelContainer: ModelContainer = {
@@ -22,10 +31,15 @@ struct TodoListApp: App {
             fatalError("Could not create ModelContainer: \(error)")
         }
     }()
+    
+    @StateObject var listViewModel: ListViewModel = ListViewModel()
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationView {
+                ListView()
+            }
+            .environmentObject(listViewModel)
         }
         .modelContainer(sharedModelContainer)
     }
