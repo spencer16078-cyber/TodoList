@@ -39,6 +39,7 @@ struct TodoListApp: App {
             NavigationView {
                 ListView()
             }
+            .navigationViewStyle(StackNavigationViewStyle())
             .environmentObject(listViewModel)
         }
         .modelContainer(sharedModelContainer)
